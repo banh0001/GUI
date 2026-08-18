@@ -1,27 +1,33 @@
 cmake_minimum_required(VERSION 3.5)
-project(qt_gui_ros2)
+project(lulugang_gui)
 
 set(CMAKE_CXX_STANDARD 14)
 
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(rclcpp_action REQUIRED)
+find_package(rcl_interfaces REQUIRED)
 find_package(rviz_common REQUIRED)
 find_package(rviz_default_plugins REQUIRED)
 find_package(rviz_ogre_vendor REQUIRED)
 find_package(rviz_rendering REQUIRED)
 find_package(Qt5 REQUIRED COMPONENTS Widgets Core)
 find_package(nav_msgs REQUIRED)
-
-
+find_package(nav2_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
 
 set(THIS_PACKAGE_INCLUDE_DEPENDS
   rclcpp
+  rclcpp_action
   rclcpp_components
+  rcl_interfaces
   rviz_common
   rviz_default_plugins
   rviz_ogre_vendor
   rviz_rendering
   nav_msgs
+  nav2_msgs
+  geometry_msgs
 )
 
 include_directories(
@@ -35,7 +41,7 @@ include_directories(
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 set(headers_to_moc
-  include/qt_gui_ros2/mainWindow.hpp
+  include/lulugang_gui/mainWindow.hpp
 )
 
 foreach(header "${headers_to_moc}")

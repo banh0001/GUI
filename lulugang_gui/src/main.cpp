@@ -1,6 +1,6 @@
 #include <QApplication>
 #include <memory>
-#include "qt_gui_ros2/mainWindow.hpp"
+#include "lulugang_gui/mainWindow.hpp"
 #include "rviz_common/ros_integration/ros_node_abstraction.hpp"
 
 int main(int argc, char *argv[]) {
